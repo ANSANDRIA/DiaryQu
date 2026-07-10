@@ -2,9 +2,6 @@ import * as SQLite from "expo-sqlite";
 
 const db = SQLite.openDatabaseSync("diaryqu.db");
 
-/**
- * Inisialisasi Database
- */
 export function initDatabase() {
   db.execSync(`
     CREATE TABLE IF NOT EXISTS diary (
@@ -21,9 +18,6 @@ export function initDatabase() {
   `);
 }
 
-/**
- * Tambah Diary
- */
 export function insertDiary(
   title: string,
   content: string,
@@ -53,9 +47,6 @@ export function insertDiary(
   );
 }
 
-/**
- * Ambil semua diary
- */
 export function getAllDiary() {
   return db.getAllSync(`
     SELECT *
@@ -64,9 +55,6 @@ export function getAllDiary() {
   `);
 }
 
-/**
- * Ambil satu diary berdasarkan ID
- */
 export function getDiaryById(id: number) {
   return db.getFirstSync(
     `
@@ -78,9 +66,6 @@ export function getDiaryById(id: number) {
   );
 }
 
-/**
- * Update Diary
- */
 export function updateDiary(
   id: number,
   title: string,
@@ -110,9 +95,6 @@ export function updateDiary(
   );
 }
 
-/**
- * Hapus Diary
- */
 export function deleteDiary(id: number) {
   db.runSync(
     `
@@ -123,9 +105,6 @@ export function deleteDiary(id: number) {
   );
 }
 
-/**
- * Cari diary berdasarkan judul
- */
 export function searchDiary(keyword: string) {
   return db.getAllSync(
     `
@@ -138,9 +117,6 @@ export function searchDiary(keyword: string) {
   );
 }
 
-/**
- * Jumlah seluruh diary
- */
 export function getTotalDiary() {
   const result = db.getFirstSync(
     `
